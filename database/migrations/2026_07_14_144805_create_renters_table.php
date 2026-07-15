@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('full_name');
-            $table->string('nik');
+            $table->string('nik')->unique();
             $table->string('phone');
             $table->text('address');
             $table->string('ktp_photo');

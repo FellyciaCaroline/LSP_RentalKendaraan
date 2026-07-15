@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
-use App\Models\Announcement;
+use App\Http\Controllers\Controller;
+use App\Models\Rental;
 use Illuminate\Http\Request;
 
-class AnnouncementController extends Controller
+class RentalController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -34,7 +35,7 @@ class AnnouncementController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Announcement $announcement)
+    public function show(Rental $rental)
     {
         //
     }
@@ -42,7 +43,7 @@ class AnnouncementController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Announcement $announcement)
+    public function edit(Rental $rental)
     {
         //
     }
@@ -50,7 +51,7 @@ class AnnouncementController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Announcement $announcement)
+    public function update(Request $request, Rental $rental)
     {
         //
     }
@@ -58,7 +59,7 @@ class AnnouncementController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Announcement $announcement)
+    public function destroy(Rental $rental)
     {
         //
     }
