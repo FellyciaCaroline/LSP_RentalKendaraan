@@ -60,7 +60,7 @@ class AuthController extends Controller
                 );
             }
 
-            return redirect()->route('renter.dashboard')
+            return redirect()->route('renter.home')
                 ->with('success', 'Login berhasil');
         }
 

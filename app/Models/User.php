@@ -47,4 +47,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function renter()
+    {
+        return $this->hasOne(Renter::class, 'user_id', 'id');
+    }
 }

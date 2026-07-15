@@ -24,7 +24,7 @@ Route::prefix('admin')
     ->middleware(['auth', 'role:admin'])
     ->group(function () {
 
-        Route::get('/home', [PageController::class, 'home'])
+        Route::get('/home', [PageController::class, 'adminhome'])
             ->name('home');
         Route::resource('renters', RenterController::class);
         // Route::resource('vehicles', App\Http\Controllers\Admin\VehicleController::class);
@@ -35,5 +35,11 @@ Route::prefix('admin')
         // Route::resource('bank-accounts', App\Http\Controllers\Admin\BankAccountController::class);
 
     });
+
+Route::prefix('renter')->name('renter.')->middleware(['auth', 'role:renter'])->group(function () {
+
+    Route::get('/home', [PageController::class, 'renterhome'])
+        ->name('home');
+});
 
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
