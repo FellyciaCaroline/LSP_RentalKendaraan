@@ -16,7 +16,7 @@
 
                     <div class="text-center mb-4">
 
-                        <h2 class="fw-bold text-primary">Daftar Akun</h2>
+                        <h2 class="fw-bold" style="text-decoration-color: #212529;">Daftar Akun</h2>
 
                         <p class="text-muted">
                             Silakan lengkapi data diri Anda
@@ -192,7 +192,7 @@
 
                         </div>
 
-                        <button class="btn btn-primary w-100">
+                        <button class="btn  w-100" style="background-color: #212529;">
 
                             Daftar Sekarang
 

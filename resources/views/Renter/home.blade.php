@@ -87,7 +87,7 @@
 
     <div class="col-md-3">
 
-        <a href="{{ route('renter.vehicle.index') }}"
+        <a href="{{ route('renter.rental.index') }}"
             class="text-decoration-none text-dark">
 
             <div class="card shadow-sm h-100">
@@ -118,7 +118,7 @@
 
     <div class="col-md-3">
 
-        <a href="{{ route('renter.vehicle.index') }}"
+        <a href="{{ route('renter.payment.index') }}"
             class="text-decoration-none text-dark">
 
             <div class="card shadow-sm h-100">
@@ -149,7 +149,7 @@
 
     <div class="col-md-3">
 
-        <a href="{{ route('renter.vehicle.index') }}"
+        <a href="{{ route('renter.announcement.index') }}"
             class="text-decoration-none text-dark">
 
             <div class="card shadow-sm h-100">
@@ -180,31 +180,28 @@
 
 </div>
 
-<div class="card shadow-sm mt-5">
+<div class="mt-5">
 
-    <div class="card-header bg-white">
+    <div class="d-flex justify-content-between align-items-center mb-3">
 
-        <h5 class="mb-0">
-
-            <i class="bi bi-megaphone"></i>
-
+        <h4 class="fw-bold">
+            <i class="bi bi-megaphone-fill text-warning"></i>
             Pengumuman Terbaru
-
-        </h5>
+        </h4>
 
     </div>
 
-    <div class="card-body">
+    @forelse($announcements as $announcement)
 
-        @forelse($announcements as $announcement)
+    <div class="card shadow-sm border-0 mb-3">
 
-        <div class="mb-3">
+        <div class="card-body">
 
-            <h6 class="fw-bold">
+            <h5 class="fw-bold">
 
                 {{ $announcement->title }}
 
-            </h6>
+            </h5>
 
             <small class="text-muted">
 
@@ -212,25 +209,27 @@
 
             </small>
 
+            <hr>
+
+            <p class="mb-0">
+
+                {{ \Illuminate\Support\Str::limit($announcement->content, 120) }}
+
+            </p>
+
         </div>
 
-        @if(!$loop->last)
+    </div>
 
-        <hr>
+    @empty
 
-        @endif
+    <div class="alert alert-info">
 
-        @empty
-
-        <p class="text-muted mb-0">
-
-            Belum ada pengumuman.
-
-        </p>
-
-        @endforelse
+        Belum ada pengumuman.
 
     </div>
+
+    @endforelse
 
 </div>
 

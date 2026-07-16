@@ -8,59 +8,60 @@ use Illuminate\Http\Request;
 
 class PaymentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $payments = Payment::with([
+            'rental.renter.user',
+            'rental.vehicle.city',
+            'bankAccount'
+        ])
+            ->get();
+
+        return view('Admin.Payment.index', compact('payments'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function show($id)
     {
-        //
+        $payment = Payment::with([
+            'rental.renter.user',
+            'rental.vehicle.city',
+            'bankAccount'
+        ])->findOrFail($id);
+
+        return view('Admin.Payment.show', compact('payment'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function approve($id)
     {
-        //
+        $payment = Payment::findOrFail($id);
+
+        $payment->update([
+            'status' => 'approved'
+        ]);
+
+        $payment->rental->update([
+            'status' => 'ongoing'
+        ]);
+
+        return redirect()
+            ->route('admin.payment.index')
+            ->with('success', 'Pembayaran berhasil diverifikasi.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Payment $payment)
+    public function reject($id)
     {
-        //
-    }
+        $payment = Payment::findOrFail($id);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Payment $payment)
-    {
-        //
-    }
+        $payment->update([
+            'status' => 'rejected'
+        ]);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Payment $payment)
-    {
-        //
-    }
+        $payment->rental->update([
+            'status' => 'approved'
+        ]);
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Payment $payment)
-    {
-        //
+        return redirect()
+            ->route('admin.payment.index')
+            ->with('success', 'Pembayaran ditolak.');
     }
 }

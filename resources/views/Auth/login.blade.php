@@ -14,7 +14,7 @@
 
                 <div class="row g-0">
 
-                    <div class="col-md-6 bg-primary text-white d-flex flex-column justify-content-center align-items-center p-5">
+                    <div class="col-md-6 text-white d-flex flex-column justify-content-center align-items-center p-5" style="background-color: #212529;">
 
                         <h1 class="fw-bold">RentRide</h1>
 
@@ -59,7 +59,7 @@
                                     class="form-control">
                             </div>
 
-                            <button class="btn btn-primary w-100">
+                            <button class="btn btn-primary w-100" style="background-color: #212529;">
                                 Login
                             </button>
 

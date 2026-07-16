@@ -82,7 +82,7 @@
     <div class="sidebar">
 
         <div class="sidebar-header">
-            Rental Admin
+            RentRide Admin
         </div>
 
         <a href="{{ route('admin.home') }}">
@@ -99,12 +99,12 @@
             Akun
         </a>
 
-        <a href="#">
+        <a href="{{ route('admin.rental.index') }}">
             <i class="bi bi-car-front me-2"></i>
             Pemesanan
         </a>
 
-        <a href="#">
+        <a href="{{ route('admin.payment.index') }}">
             <i class="bi bi-credit-card me-2"></i>
             Pembayaran
         </a>

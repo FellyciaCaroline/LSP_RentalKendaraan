@@ -48,9 +48,9 @@
 
 </head>
 
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #212529;">
 
         <div class="container">
 
@@ -102,7 +102,7 @@
 
                             <li>
 
-                                <form action="{{ route('logout') }}" method="POST">
+                                <form action="{{ route('logout') }}" method="GET">
 
                                     @csrf
 
@@ -130,13 +130,17 @@
 
     </nav>
 
-    <div class="container py-4">
+    <main class="flex-grow-1">
 
-        @yield('content')
+        <div class="container py-4">
 
-    </div>
+            @yield('content')
 
-    <footer>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
 
         © {{ date('Y') }} RentRide
 

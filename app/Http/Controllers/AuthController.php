@@ -65,9 +65,7 @@ class AuthController extends Controller
         }
 
         return back()
-            ->withErrors([
-                'email' => 'Email atau Password salah.',
-            ])
+            ->with('error', 'Email atau password salah.')
             ->onlyInput('email');
     }
 

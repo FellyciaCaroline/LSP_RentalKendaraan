@@ -40,6 +40,21 @@ class RentalController extends Controller
             'end_date' => 'required|date|after:start_date',
         ]);
 
+        $renterId = Auth::user()->renter->id;
+
+        $hasRental = Rental::where('renter_id', $renterId)
+            ->where('vehicle_id', $request->vehicle_id)
+            ->whereIn('status', [
+                'pending',
+                'approved',
+                'ongoing'
+            ])
+            ->exists();
+
+        if ($hasRental) {
+            return back()->with('error', 'Anda masih memiliki penyewaan yang sedang diproses untuk kendaraan ini.');
+        }
+
         $vehicle = Vehicle::findOrFail($request->vehicle_id);
 
         $totalDays = Carbon::parse($request->start_date)
