@@ -1,79 +1,80 @@
 # 🚗 LSP Rental Kendaraan
 
-Sistem Rental Kendaraan berbasis web yang dikembangkan menggunakan **Laravel 12**. Aplikasi ini digunakan untuk mengelola proses penyewaan kendaraan mulai dari pengelolaan data kendaraan, pelanggan, transaksi rental, hingga proses pengembalian kendaraan.
+LSP Rental Kendaraan merupakan aplikasi berbasis web yang dikembangkan menggunakan Laravel untuk membantu pengelolaan proses penyewaan kendaraan. Sistem ini menyediakan fitur mulai dari pengelolaan data kendaraan, verifikasi penyewa, transaksi rental, pembayaran, hingga pengembalian kendaraan dalam satu aplikasi.
+
+## Fitur
+
+### Admin
+
+- Mengelola data kota
+- Mengelola data kendaraan
+- Mengelola akun bank
+- Mengelola pengumuman
+- Memverifikasi data penyewa
+- Memverifikasi transaksi rental
+- Memverifikasi pembayaran
+
+### Penyewa
+
+- Registrasi akun
+- Melihat daftar kendaraan
+- Melihat detail kendaraan
+- Mengajukan penyewaan kendaraan
+- Mengunggah bukti pembayaran
+- Melihat riwayat dan status penyewaan
+- Melihat riwayat dan status pembayaran
+- Melihat pengumuman
 
 ---
 
-# 📌 Fitur
-
-- Login & Authentication
-- Manajemen Data Kendaraan
-- Manajemen Data Penyewa
-- Manajemen Kategori Kendaraan
-- Proses Penyewaan Kendaraan
-- Pengembalian Kendaraan
-- Riwayat Transaksi
-- Dashboard Admin
-- Upload Gambar Kendaraan
-- Validasi Data
-
----
-
-# 🛠 Tech Stack
-
-| Teknologi | Versi |
-|-----------|--------|
-| PHP | >= 8.2 |
-| Laravel | 12.x |
-| MySQL | 8.x |
-| Composer | 2.x |
-| Node.js | >=20 |
-| NPM | >=10 |
-| Vite | 7.x |
-| Tailwind CSS | 4.x |
-| Axios | 1.x |
+## Struktur data utama
+ 
+| Tabel | Isi singkat |
+|---|---|
+| `users` | akun login, punya kolom `role` (admin/renter) |
+| `renters` | profil penyewa: nama, NIK, no HP, alamat, foto KTP, status verifikasi |
+| `cities` | daftar kota tempat kendaraan tersedia |
+| `vehicles` | data kendaraan: jenis (motor/mobil), warna, transmisi, bahan bakar, jumlah kursi, harga per hari, status, foto |
+| `rentals` | transaksi sewa: renter, kendaraan, tanggal, total hari, total harga, status |
+| `bank_accounts` | rekening tujuan pembayaran |
+| `payments` | bukti bayar: nominal, pengirim, tanggal, foto bukti, status |
+| `announcements` | judul + isi pengumuman |
 
 ---
 
-# 📂 Struktur Project
+# Teknologi yang Digunakan
 
-```
-app/
-bootstrap/
-config/
-database/
-public/
-resources/
-routes/
-storage/
-tests/
-vendor/
-```
+- Laravel 12
+- PHP 8.2
+- MySQL
+- Blade Template Engine
+- Bootstrap 5.3
+- Bootstrap Icons
+- SweetAlert2
 
 ---
 
-# ⚙️ Persyaratan Sistem
+# Persyaratan Sistem
 
-Sebelum menjalankan project, pastikan perangkat telah menginstall:
+Sebelum menjalankan aplikasi, pastikan perangkat telah terpasang:
 
 - PHP 8.2 atau lebih baru
 - Composer
-- Node.js
-- NPM
-- MySQL Server
+- MySQL / MariaDB
+- Node.js & NPM *(dibutuhkan untuk instalasi dependency Laravel, meskipun aset frontend pada aplikasi ini menggunakan Bootstrap melalui CDN)*
 - Git
 
 ---
 
-# 📥 Instalasi
+# Instalasi
 
-## 1. Clone Repository
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/username/LSP_RentalKendaraan.git
 ```
 
-Masuk ke folder project
+Masuk ke folder project.
 
 ```bash
 cd LSP_RentalKendaraan
@@ -81,7 +82,7 @@ cd LSP_RentalKendaraan
 
 ---
 
-## 2. Install Dependency PHP
+### 2. Install Dependency PHP
 
 ```bash
 composer install
@@ -89,7 +90,7 @@ composer install
 
 ---
 
-## 3. Install Dependency Javascript
+### 3. Install Dependency JavaScript
 
 ```bash
 npm install
@@ -97,21 +98,23 @@ npm install
 
 ---
 
-## 4. Copy Environment
+### 4. Salin File Environment
+
+Linux / macOS
 
 ```bash
 cp .env.example .env
 ```
 
-atau pada Windows
+Windows
 
-```bash
+```cmd
 copy .env.example .env
 ```
 
 ---
 
-## 5. Generate Application Key
+### 5. Generate Application Key
 
 ```bash
 php artisan key:generate
@@ -119,9 +122,9 @@ php artisan key:generate
 
 ---
 
-## 6. Konfigurasi Database
+### 6. Konfigurasi Database
 
-Edit file `.env`
+Sesuaikan konfigurasi database pada file `.env`.
 
 ```env
 DB_CONNECTION=mysql
@@ -134,13 +137,13 @@ DB_PASSWORD=
 
 ---
 
-## 7. Jalankan Migrasi
+### 7. Jalankan Migrasi Database
 
 ```bash
 php artisan migrate
 ```
 
-Jika menggunakan Seeder
+Apabila project telah menyediakan data seeder:
 
 ```bash
 php artisan db:seed
@@ -149,34 +152,18 @@ php artisan db:seed
 atau
 
 ```bash
-php artisan migrate --seed
+php artisan migrate:fresh --seed
 ```
 
 ---
 
-## 8. Build Asset
-
-Mode Development
-
-```bash
-npm run dev
-```
-
-Mode Production
-
-```bash
-npm run build
-```
-
----
-
-## 9. Jalankan Server
+### 8. Menjalankan Aplikasi
 
 ```bash
 php artisan serve
 ```
 
-Aplikasi dapat diakses melalui
+Aplikasi dapat diakses melalui:
 
 ```
 http://127.0.0.1:8000
@@ -184,154 +171,40 @@ http://127.0.0.1:8000
 
 ---
 
-# 📦 Dependensi Utama
+# Dependensi Utama
 
-## PHP
+## Backend
 
-- laravel/framework ^12
-- laravel/tinker
-
-## Development
-
-- fakerphp/faker
-- laravel/pint
-- laravel/pail
-- phpunit
+- Laravel Framework
+- Laravel Tinker
 
 ## Frontend
 
-- Vite
-- Tailwind CSS
-- Axios
-- Laravel Vite Plugin
+- Bootstrap 5.3 (CDN)
+- Bootstrap Icons
+- SweetAlert2
 
 ---
 
-# 📁 Environment
+# Akun Default
 
-Pastikan file `.env` telah dikonfigurasi.
+Apabila menggunakan database seeder, akun berikut dapat digunakan untuk login.
 
-Contoh:
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@gmail.com | admin |
 
-```env
-APP_NAME="Rental Kendaraan"
-APP_ENV=local
-APP_DEBUG=true
-APP_URL=http://127.0.0.1:8000
-```
+> Data akun dapat berubah apabila isi seeder telah dimodifikasi.
 
----
+# Lisensi
 
-# 🔐 Authentication
-
-Project menggunakan authentication bawaan Laravel.
-
-Pastikan telah menjalankan migration agar tabel users tersedia.
+Project ini dikembangkan sebagai bagian dari tugas **LSP** dan digunakan untuk keperluan pembelajaran.
 
 ---
 
-# 🚀 Menjalankan Project
+# Pengembang
 
-Jalankan dua terminal.
+**Fellycia Caroline**
 
-Terminal pertama
-
-```bash
-php artisan serve
-```
-
-Terminal kedua
-
-```bash
-npm run dev
-```
-
----
-
-# 📸 Screenshot
-
-Tambahkan screenshot aplikasi pada folder berikut
-
-```
-docs/
-│
-├── dashboard.png
-├── login.png
-├── kendaraan.png
-└── transaksi.png
-```
-
-Lalu tampilkan
-
-```md
-## Dashboard
-
-![Dashboard](docs/dashboard.png)
-
-## Login
-
-![Login](docs/login.png)
-```
-
----
-
-# 🧪 Testing
-
-Menjalankan seluruh testing
-
-```bash
-php artisan test
-```
-
-atau
-
-```bash
-vendor/bin/phpunit
-```
-
----
-
-# 📄 Lisensi
-
-Project ini dikembangkan sebagai bagian dari proyek **LSP / Tugas Akhir** dan hanya digunakan untuk kebutuhan akademik.
-
----
-
-# 👨‍💻 Developer
-
-**Nama:** Fellycia Caroline
-
+Program Studi Informatika  
 Universitas Multi Data Palembang
-
-Program Studi Informatika
-
----
-
-# 🤝 Kontribusi
-
-1. Fork repository
-2. Buat branch baru
-
-```bash
-git checkout -b feature/nama-feature
-```
-
-3. Commit perubahan
-
-```bash
-git commit -m "Menambahkan fitur"
-```
-
-4. Push
-
-```bash
-git push origin feature/nama-feature
-```
-
-5. Buat Pull Request
-
----
-
-# 📞 Kontak
-
-Apabila terdapat pertanyaan terkait project ini, silakan menghubungi developer melalui GitHub atau email yang tertera pada profil.
