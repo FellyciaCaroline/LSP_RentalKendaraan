@@ -192,7 +192,7 @@
 
                         </div>
 
-                        <button class="btn  w-100" style="background-color: #212529;">
+                        <button class="btn w-100 text-white" style="background-color: #212529;">
 
                             Daftar Sekarang
 
