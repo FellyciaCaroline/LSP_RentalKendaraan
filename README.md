@@ -1,6 +1,6 @@
-# 🚗 LSP Rental Kendaraan
+# 🚗 RentRide
 
-LSP Rental Kendaraan merupakan aplikasi berbasis web yang dikembangkan menggunakan Laravel untuk membantu pengelolaan proses penyewaan kendaraan. Sistem ini menyediakan fitur mulai dari pengelolaan data kendaraan, verifikasi penyewa, transaksi rental, pembayaran, hingga pengembalian kendaraan dalam satu aplikasi.
+RentRide aplikasi berbasis web yang dikembangkan menggunakan Laravel untuk membantu pengelolaan proses penyewaan kendaraan. Sistem ini menyediakan fitur mulai dari pengelolaan data kendaraan, verifikasi penyewa, transaksi rental, pembayaran, hingga pengembalian kendaraan dalam satu aplikasi.
 
 ## Fitur
 
