@@ -16,6 +16,10 @@ use App\Http\Controllers\Renter\RentalController as RenterRentalController;
 use App\Http\Controllers\Renter\AnnouncementController as RenterAnnouncementController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/', function () {
+    return view('landing');
+});
+
 Route::get('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/login', [AuthController::class, 'proses_login']);
 
