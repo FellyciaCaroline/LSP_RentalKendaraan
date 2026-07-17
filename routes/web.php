@@ -14,6 +14,7 @@ use App\Http\Controllers\Renter\PaymentController as RenterPaymentController;
 use App\Http\Controllers\Renter\VehicleController as RenterVehicleController;
 use App\Http\Controllers\Renter\RentalController as RenterRentalController;
 use App\Http\Controllers\Renter\AnnouncementController as RenterAnnouncementController;
+use App\Http\Controllers\Renter\UpPaymentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -85,6 +86,8 @@ Route::prefix('renter')->name('renter.')->middleware(['auth', 'role:renter'])->g
     Route::get('/rentals/create/{vehicle}', [RenterRentalController::class, 'create'])->name('rental.create');
     Route::post('/rentals/store', [RenterRentalController::class, 'store'])->name('rental.store');
     Route::get('/rentals/{id}', [RenterRentalController::class, 'show'])->name('rental.show');
+
+    Route::get('/uppayments', [UpPaymentController::class, 'index'])->name('uppayment.index');
 
     Route::get('/payments', [RenterPaymentController::class, 'index'])->name('payment.index');
     Route::get('/payments/create/{rentalId}', [RenterPaymentController::class, 'create'])->name('payment.create');

@@ -118,7 +118,7 @@
 
     <div class="col-md-3">
 
-        <a href="{{ route('renter.payment.index') }}"
+        <a href="{{ route('renter.uppayment.index') }}"
             class="text-decoration-none text-dark">
 
             <div class="card shadow-sm h-100">
@@ -136,6 +136,37 @@
                     <p class="text-muted small">
 
                         Upload bukti pembayaran.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <a href="{{ route('renter.payment.index') }}"
+            class="text-decoration-none text-dark">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-credit-card-fill display-4 text-warning"></i>
+
+                    <h5 class="mt-3">
+
+                        Riwayat Pembayaran
+
+                    </h5>
+
+                    <p class="text-muted small">
+
+                        Lihat riwayat pembayaran.
 
                     </p>
 

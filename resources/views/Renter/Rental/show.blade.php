@@ -177,14 +177,14 @@
 
                     </div>
 
-                    <a href="{{ route('renter.payment.create',$rental->id) }}"
+                    {{-- <a href="{{ route('renter.payment.create',$rental->id) }}"
                         class="btn btn-success">
 
                         <i class="bi bi-credit-card"></i>
 
                         Konfirmasi Pembayaran
 
-                    </a>
+                    </a> --}}
 
                     @elseif($rental->status == 'rejected')
 

@@ -71,7 +71,7 @@ Sebelum menjalankan aplikasi, pastikan perangkat telah terpasang:
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/username/LSP_RentalKendaraan.git
+git clone https://github.com/FellyciaCaroline/LSP_RentalKendaraan.git
 ```
 
 Masuk ke folder project.
